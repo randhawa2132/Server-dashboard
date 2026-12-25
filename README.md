@@ -17,7 +17,7 @@ The photos show made-up data.
 - CPU, memory, disk, network traffic and temperatures, with graphs for the last hour, day and week
 - GPU usage, memory and temperature (NVIDIA, or AMD where Linux reports it)
 - What is using your memory and disk
-- Docker containers, and your apps from [Uptime Kuma](https://github.com/louislam/uptime-kuma) (optional)
+- Docker containers, and whether each of your apps is up, using [Uptime Kuma](#uptime-kuma-see-if-your-apps-are-up) (optional)
 - Updates for Ubuntu, snaps, Docker images, and npm and Python projects, checked once a day
 - Backup jobs from your crontab, USB drives and the newest backup files
 - Recent system errors, and each time the server was off
@@ -27,7 +27,7 @@ The **Control** page can restart, stop and start your containers and your own se
 ## What you need
 
 - Ubuntu 24.04. Other Linux systems with systemd and Python 3.9 or newer may work, but they are untested.
-- Optional: Docker, an NVIDIA driver (`nvidia-smi`), Uptime Kuma
+- Optional: Docker, an NVIDIA driver (`nvidia-smi`), and Uptime Kuma. [How to set up Uptime Kuma](#uptime-kuma-see-if-your-apps-are-up)
 
 ## Setup
 
@@ -88,11 +88,70 @@ sudo ufw allow from 192.168.1.0/24 to any port 3002 proto tcp
 
 Being in the `docker` group gives that user the same power as root. Only add it if you are fine with that.
 
-## Uptime Kuma
+## Uptime Kuma: see if your apps are up
 
-1. In Uptime Kuma, create a **status page** and add your monitors to it.
-2. Put its address and slug in `settings.env`. For `http://192.168.1.50:3001/status/home`, the slug is `home`.
-3. Run `systemctl --user restart server-dashboard`.
+The **Apps** card gets its data from [Uptime Kuma](https://github.com/louislam/uptime-kuma), a free, separate app that checks your apps and can alert your phone. The dashboard works without it, but then the Apps card only shows Docker.
+
+**1. Install it** (needs Docker)
+
+```bash
+docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2
+```
+
+If you already have Uptime Kuma, skip this step.
+
+**2. Create your login**
+
+Open `http://YOUR-SERVER-IP:3001` right away and create the admin account. If it asks for a database, choose SQLite, which is the simple option.
+
+**3. Add your apps**
+
+Click **Add New Monitor** once for each app:
+
+- **Monitor Type:** HTTP(s)
+- **Friendly Name:** the name you want to see on the dashboard
+- **URL:** the app's address, for example `http://192.168.1.50:8096`
+
+Use the server's IP address, not `localhost`. Inside Docker, `localhost` means the Uptime Kuma container itself.
+
+If an app only opens for signed-in users, a normal check may show it as down. For that app you can use the **Push** type: Uptime Kuma gives you a web address, and a small job on your server opens it every minute to say "I'm alive". Keep that address private.
+
+**4. Make a status page**
+
+1. Go to **Status Pages > New Status Page**.
+2. Enter a name, and use `home` as the slug.
+3. Add a group, add all your monitors to it, and save.
+
+Only monitors on this page show up on the dashboard. Anyone on your network can open the status page without logging in.
+
+**5. Connect the dashboard**
+
+If you haven't made the settings file yet, do step 2 of the setup first. In `~/.config/server-dashboard/settings.env`, remove the `#` in front of these two lines:
+
+```
+KUMA_URL=http://127.0.0.1:3001
+KUMA_SLUG=home
+```
+
+Then restart the dashboard:
+
+```bash
+systemctl --user restart server-dashboard
+```
+
+Your apps appear within about 20 seconds.
+
+**6. Get alerts on your phone (optional)**
+
+In Uptime Kuma, go to **Settings > Notifications** and add one, such as [ntfy](https://ntfy.sh), Telegram or email. With the public ntfy.sh service, pick a topic name nobody can guess, because anyone who knows it can read your alerts.
+
+Uptime Kuma runs on the same server, so it can't alert you when the whole server is off. The dashboard screen turns red when that happens.
+
+**If the card says "Uptime Kuma isn't answering"**, check that this opens on the server, and that the slug matches:
+
+```bash
+curl -s http://127.0.0.1:3001/api/status-page/home | head -c 200
+```
 
 ## Backups
 
