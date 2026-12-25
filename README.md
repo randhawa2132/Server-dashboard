@@ -44,7 +44,7 @@ cp server-dashboard.py ~/
 **2. Add your settings (optional)**
 
 ```bash
-mkdir -p ~/.config/server-dashboard ~/.config/systemd/user
+mkdir -p ~/.config/server-dashboard
 cp settings.env.example ~/.config/server-dashboard/settings.env
 cp links.example.json ~/.config/server-dashboard/links.json
 ```
@@ -62,6 +62,7 @@ Use one you don't use anywhere else, because the page is not encrypted. Skip thi
 **4. Start it, and keep it running after restarts**
 
 ```bash
+mkdir -p ~/.config/systemd/user
 cp server-dashboard.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now server-dashboard
