@@ -1,3 +1,5 @@
+![Home server dashboard on a wide screen and on a portrait photo frame](docs/banner.png)
+
 # Home server dashboard
 
 One web page for your whole home server: usage, temperatures, apps, updates, backups and errors, with buttons to restart things. It is a single Python file with nothing else to install, and it doesn't need root.
