@@ -1,0 +1,13 @@
+[Unit]
+Description=Home server dashboard
+
+[Service]
+EnvironmentFile=-%h/.config/server-dashboard/settings.env
+ExecStart=/usr/bin/python3 %h/server-dashboard.py
+Restart=always
+RestartSec=5
+MemoryMax=400M
+Nice=10
+
+[Install]
+WantedBy=default.target
