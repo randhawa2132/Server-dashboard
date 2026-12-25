@@ -6,7 +6,7 @@ One web page for your whole home server: usage, temperatures, apps, updates, bac
 
 ![Dashboard](docs/dashboard.png)
 
-It works on a PC, a phone, or a spare tablet or photo frame on the wall.
+It works on a PC, a phone, or a spare tablet or [photo frame](docs/photo-frame.md) on the wall.
 
 | Portrait | Control page | Memory details |
 |---|---|---|
@@ -167,9 +167,15 @@ It does not create backups for you. The button runs the job you already have.
 
 ## On a photo frame or tablet
 
-Open the page full screen in any kiosk browser. To turn it sideways, use **Control > Screen > Rotate**.
+<img src="docs/portrait.png" width="220" align="right" alt="Dashboard in portrait on a photo frame">
 
-For Android photo frames such as Frameo, [wesbos/photo-frame-dashboard](https://github.com/wesbos/photo-frame-dashboard) shows how to make the frame open a web page by itself.
+**Android photo frame (Frameo and similar):** follow the [photo frame guide](docs/photo-frame.md). It shows how to connect the frame with `adb`, open the dashboard full screen, and start it by itself after a restart.
+
+**Tablet:** open the page in its browser and keep the screen on while charging.
+
+To turn the picture sideways, use **Control > Screen > Rotate**.
+
+<br clear="right">
 
 ## Settings
 
