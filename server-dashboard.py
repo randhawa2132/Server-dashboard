@@ -528,7 +528,7 @@ def upd_docker():
         seen.setdefault((ref, iid), []).append(name.strip("/"))
     todo = []
     for (ref, iid), names in seen.items():
-        d = json.loads(run("docker", "image", "inspect", "-f", "{{json .RepoDigests}}", iid).stdout or "null")
+        d = json.loads(run("docker", "image", "inspect", "-f", "{{json .RepoDigests}}", iid).stdout.strip() or "null")
         if d and "@" not in ref and not ref.startswith("sha256:"):  # images built on this server have no digest
             todo.append((ref, {x.split("@")[1] for x in d}, names))
 
