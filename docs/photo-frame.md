@@ -2,7 +2,9 @@
 
 Many digital photo frames, such as Frameo ones, are small Android tablets inside. This guide makes the frame open your dashboard by itself, even after a restart.
 
-<img src="portrait.png" width="300" alt="Dashboard in portrait on a frame">
+<img src="photo-frame.jpg" width="420" alt="The dashboard on a real 10-inch Frameo photo frame, in light mode">
+
+A real Frameo frame in light mode. The numbers and names on the screen were swapped for made-up ones.
 
 It was tested on a 10.1" Frameo frame with Android 6. Other frames can behave differently, so check the [device list](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md) for yours first.
 
@@ -115,7 +117,7 @@ The dashboard should open by itself. You can unplug the USB cable now.
 
 ## 7. Turn it to portrait
 
-On the frame, tap **Control**, scroll to **Screen**, and tap **Rotate** until it is the right way up. The frame remembers it.
+On the frame, tap **Control**, scroll to **Screen**, and tap **Rotate** until it is the right way up. The frame remembers it. **Light or dark** is in the same place.
 
 ## Useful to know
 

@@ -12,7 +12,7 @@ It works on a PC, a phone, or a spare tablet or [photo frame](docs/photo-frame.m
 |---|---|---|
 | ![Portrait](docs/portrait.png) | ![Control](docs/control.png) | ![Memory](docs/memory.png) |
 
-The photos show made-up data.
+All pictures show made-up data.
 
 ## What it shows
 
@@ -167,7 +167,7 @@ It does not create backups for you. The button runs the job you already have.
 
 ## On a photo frame or tablet
 
-<img src="docs/portrait.png" width="220" align="right" alt="Dashboard in portrait on a photo frame">
+<img src="docs/photo-frame.jpg" width="300" align="right" alt="The dashboard on a real 10-inch Frameo photo frame, in light mode">
 
 **Android photo frame (Frameo and similar):** follow the [photo frame guide](docs/photo-frame.md). It shows how to connect the frame with `adb`, open the dashboard full screen, and start it by itself after a restart.
 
